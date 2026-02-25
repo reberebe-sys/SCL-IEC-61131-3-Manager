@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCL Industrial Lab | Hyper-Premium Engineering Terminal</title>
+  <script type="module" crossorigin src="/SCL-IEC-61131-3-Manager/assets/index-CPbjvqTW.js"></script>
+  <link rel="stylesheet" crossorigin href="/SCL-IEC-61131-3-Manager/assets/index-8J0pk1AO.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"></div>
+            <div>
+                <h2>CORE_LAB</h2>
+                <div style="font-size: 0.6rem; color: var(--accent-primary); letter-spacing: 2px;">SCL_VALIDATOR_V2
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button id="nav-tool" class="nav-link active"><span>0x01</span> ANALIZADOR</button>
+            <button id="nav-gen" class="nav-link"><span>0x02</span> SINTETIZADOR</button>
+            <button id="nav-docs" class="nav-link"><span>0x03</span> DOCUMENTACIÓN</button>
+        </nav>
+
+        <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border-light);">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div
+                    style="width: 8px; height: 8px; background: var(--accent-success); border-radius: 50%; box-shadow: 0 0 10px var(--accent-success);">
+                </div>
+                <p style="font-size: 0.7rem; color: var(--text-secondary); margin: 0;">KERNEL_STATUS: OK</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+        <header class="top-bar">
+            <div class="title-group">
+                <h1 id="view-title">ESTACIÓN_DE_TRABAJO</h1>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">PROYECTO: CONTROL_INDUSTRIAL_IEC_61131
+                </div>
+            </div>
+            <div class="user-id">SECURE_ACCESS: ADMIN_01</div>
+        </header>
+
+        <!-- Analizador View (Default) -->
+        <div id="tool-view" class="view-section view-container">
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>BLOQUE_SCL // EDITOR_DE_CÓDIGO</h3>
+                    <span id="save-status"
+                        style="font-size: 0.7rem; color: var(--text-secondary); font-family: 'JetBrains Mono';">SYST_IDLE</span>
+                </div>
+                <div class="editor-surface">
+                    <textarea id="scl-input" spellcheck="false"
+                        placeholder="// ENTRAR SECUENCIA SCL AQUÍ..."></textarea>
+                </div>
+                <div class="toolbar">
+                    <button id="btn-clear" class="btn-ghost">RESET</button>
+                    <button id="btn-export" class="btn-ghost">EXPORTAR_SCL</button>
+                    <button id="btn-save" class="btn-ghost">REGISTRAR_DB</button>
+                    <button id="btn-validate" class="btn-accent">COMPILAR_Y_VALIDAR</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>BIBLIOTECA_DE_BLOQUES_PERSISTENTES</h3>
+                </div>
+                <div id="program-list" class="library-list">
+                    <!-- Loaded dynamically -->
+                </div>
+                <div class="status-panel" id="validation-output">
+                    <!-- Status logs -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Sintetizador View -->
+        <div id="gen-view" class="view-section panel" style="display: none; height: auto;">
+            <div class="panel-header">
+                <h3>MÓDULO_DE_GENERACIÓN_ASISTIDA</h3>
+            </div>
+            <div class="gen-form">
+                <div class="field-group">
+                    <label>ID_DEL_BLOQUE (NAME)</label>
+                    <input type="text" id="block-name" placeholder="FB_CONTROL_MOTOR">
+                </div>
+                <div class="field-group">
+                    <label>MAPEO_DE_ENTRADAS (DNAME:DTYPE)</label>
+                    <div id="inputs-list" class="dyn-list" style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="dyn-row">
+                            <input type="text" placeholder="Start:Bool" class="inp-field">
+                            <button class="btn-ghost add-row">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>MAPEO_DE_SALIDAS (DNAME:DTYPE)</label>
+                    <div id="outputs-list" class="dyn-list" style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="dyn-row">
+                            <input type="text" placeholder="Motor:Bool" class="out-field">
+                            <button class="btn-ghost add-row">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="btn-generate" class="btn-accent"
+                    style="width: auto; align-self: flex-start;">SINTETIZAR_ESTRUCTURA_SCL</button>
+            </div>
+        </div>
+
+        <!-- Dossier View -->
+        <div id="docs-view" class="view-section panel" style="display: none;">
+            <div class="panel-header">
+                <h3>DOCUMENTACIÓN_TÉCNICA_NORMATIVA</h3>
+            </div>
+            <div id="docs-content" class="doc-viewer">
+                <!-- Research markdown -->
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
