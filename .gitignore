@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+backend/scl_manager.db
+
+# Node
+node_modules/
+dist/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
